@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -20,3 +21,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 });
 
+Route::middleware(['auth', 'can:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/akun-admin', [AdminController::class, 'index'])->name('admins.index');
+    Route::post('/akun-admin', [AdminController::class, 'store'])->name('admins.store');
+    Route::delete('/akun-admin/{user}', [AdminController::class, 'destroy'])->name('admins.destroy');
+});
